@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TITAN SPORT | Gestión de gimnasios</title>
+<style>
+:root{--bg:#08090c;--panel:#111319;--panel2:#171a22;--line:#292d38;--red:#ef233c;--red2:#ff4057;--muted:#8e95a4;--white:#f5f6fa;--green:#29c77a;--yellow:#f3b93f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 70% -10%,#351018 0,transparent 28%),var(--bg);color:var(--white);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.sidebar{background:#0c0e13;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 4px 20px;border-bottom:1px solid var(--line)}
+.brand img{width:56px;height:56px;object-fit:cover;border-radius:14px;border:1px solid #5a1b27}
+.brand strong{font-size:17px;letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}
+.gym-chip{background:linear-gradient(120deg,#241016,#17191f);border:1px solid #54212c;border-radius:12px;padding:12px}.gym-chip span{font-size:10px;color:#ff8a9a;letter-spacing:1.5px}.gym-chip b{display:block;margin-top:4px}
+.nav-label{color:#626a79;font-size:10px;letter-spacing:1.8px;padding:0 10px;margin:4px 0}
+.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aeb4c0;text-align:left;padding:11px 12px;border-radius:9px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:linear-gradient(90deg,#4a111d,#211219);color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--red)}.nav i{width:18px;color:#ff6477;font-style:normal;text-align:center}
+.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}.user{display:flex;align-items:center;gap:10px;padding:8px}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ef233c,#60101c);display:grid;place-items:center;font-weight:800}.user small{display:block;color:var(--muted);font-size:11px}
+main{padding:28px clamp(18px,3vw,42px);max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{font-size:10px;letter-spacing:2px;color:#ff6a7d;font-weight:700}.top h1{font-size:clamp(23px,3vw,31px);margin:5px 0 0;letter-spacing:-.8px}.top p{margin:4px 0 0;color:var(--muted)}.top-actions{display:flex;gap:9px;align-items:center}
+.btn{border:1px solid var(--line);background:#171a22;color:#e9ebf0;padding:10px 14px;border-radius:9px;font-weight:650}.btn.primary{border:0;background:linear-gradient(135deg,#ff354e,#c90f2a);box-shadow:0 8px 24px #ef233c33;color:white}.btn:hover{filter:brightness(1.12)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat{background:linear-gradient(145deg,#171a22,#101217);border:1px solid var(--line);border-radius:14px;padding:17px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-35px;top:-40px;background:#ef233c12}.stat-top{display:flex;justify-content:space-between;color:#a9afbb;font-size:12px}.stat-icon{color:#ff6174;font-size:18px}.stat strong{display:block;font-size:28px;margin:12px 0 2px;letter-spacing:-1px}.stat small{color:var(--muted)}.up{color:var(--green)!important}
+.content{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:16px}.panel{background:linear-gradient(145deg,#14171e,#101217);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel h2{font-size:15px;margin:0}.panel-sub{color:var(--muted);font-size:11px;margin-top:3px}.search{background:#0b0d12;border:1px solid var(--line);color:white;border-radius:8px;padding:9px 11px;width:190px;outline:none}.search:focus,input:focus,select:focus{border-color:#e72a43}
+table{width:100%;border-collapse:collapse;text-align:left}th{color:#777f8e;font-size:10px;letter-spacing:1px;font-weight:700;padding:11px 8px;border-bottom:1px solid var(--line)}td{padding:13px 8px;border-bottom:1px solid #222630;color:#d9dce3;font-size:12px}tr:last-child td{border:0}.client{display:flex;align-items:center;gap:9px}.mini{width:30px;height:30px;border-radius:9px;background:#29202a;display:grid;place-items:center;color:#ff8190;font-weight:800}.client b{display:block;font-size:12px}.client small{color:var(--muted);font-size:10px}.pill{display:inline-flex;padding:4px 8px;border-radius:30px;font-size:10px;font-weight:750}.active-pill{background:#123425;color:#4ce09a}.soon-pill{background:#3b2d12;color:#f6c75b}.expired-pill{background:#421720;color:#ff6b7e}
+.alerts{display:grid;gap:10px}.alert{padding:12px;border:1px solid var(--line);border-radius:10px;background:#101319;display:flex;gap:10px;align-items:flex-start}.alert-dot{width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:5px;box-shadow:0 0 12px #ef233c}.alert b{font-size:12px}.alert p{margin:3px 0 0;color:var(--muted);font-size:11px}.progress-row{margin:15px 0}.progress-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px}.bar{height:7px;background:#292d38;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#b80f2b,#ff4057)}
+.client-view{display:none}.client-card{max-width:680px;margin:22px auto;background:linear-gradient(145deg,#1a1c24,#0d0e13);border:1px solid #54212c;border-radius:20px;padding:24px;box-shadow:0 20px 70px #0008}.client-card img{width:82px;height:82px;object-fit:cover;border-radius:15px}.client-hero{display:flex;gap:16px;align-items:center}.client-hero h2{font-size:23px;margin:0}.client-hero p{margin:4px 0;color:var(--muted)}.days{font-size:48px;font-weight:850;letter-spacing:-2px;color:#ff5369;margin:18px 0 0}.client-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}.client-info{padding:13px;background:#0b0d12;border:1px solid var(--line);border-radius:10px}.client-info small{display:block;color:var(--muted);font-size:10px}.client-info b{display:block;margin-top:5px}
+.modal-back{display:none;position:fixed;inset:0;background:#000b;z-index:5;align-items:center;justify-content:center;padding:18px}.modal-back.show{display:flex}.modal{background:#151820;border:1px solid #414653;border-radius:16px;padding:22px;width:min(520px,100%);box-shadow:0 25px 90px #000b}.modal h2{margin:0 0 5px}.modal p{color:var(--muted);margin:0 0 18px;font-size:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:#aeb4c0;font-size:11px;margin-bottom:6px}.field input,.field select{width:100%;background:#0b0d12;border:1px solid var(--line);border-radius:8px;padding:10px;color:white}.field.full{grid-column:1/-1}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.notice{margin-top:18px;color:#858d9b;font-size:11px;text-align:center}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}.sidebar{width:220px}.app{grid-template-columns:220px 1fr}}
+@media(max-width:700px){.app{display:block}.sidebar{padding:12px 14px;display:block;border-right:0;border-bottom:1px solid var(--line)}.brand{padding-bottom:10px}.brand img{width:42px;height:42px}.gym-chip{display:none}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;margin-top:10px}.nav button{white-space:nowrap;padding:9px 11px;font-size:11px}.nav i{display:none}main{padding:20px 14px}.top{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.top-actions .btn{flex:1}.cards{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.panel{padding:13px;overflow:hidden}.panel-head{align-items:flex-start;flex-direction:column}.search{width:100%}.table-wrap{overflow:auto}table{min-width:560px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.client-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><img src="assets/titan-sport-logo.webp" alt="Logo TITAN SPORT"><div><strong>TITAN SPORT</strong><small>GYM MANAGEMENT</small></div></div>
+  <div class="gym-chip"><span>ESPACIO DE TRABAJO</span><b>Mi gimnasio</b></div>
+  <div class="nav-label">MENÚ PRINCIPAL</div>
+  <nav class="nav">
+    <button class="active" data-view="admin"><i>▦</i> Resumen</button>
+    <button data-view="admin"><i>♙</i> Clientes</button>
+    <button data-view="admin"><i>◷</i> Membresías</button>
+    <button data-view="admin"><i>＄</i> Pagos</button>
+    <button data-view="admin"><i>◉</i> Reportes</button>
+    <button data-view="client"><i>◎</i> Vista del cliente</button>
+  </nav>
+  <div class="side-bottom"><div class="user"><div class="avatar">A</div><div><b>Administrador</b><small>Panel de demostración</small></div></div></div>
+</aside>
+<main>
+<section id="admin-view">
+  <header class="top"><div><div class="eyebrow">PANEL DE CONTROL / ADMINISTRACIÓN</div><h1>Resumen general</h1><p>Bienvenido. Aquí tienes el estado de tu gimnasio.</p></div><div class="top-actions"><button class="btn" id="clientPreview">Vista cliente ↗</button><button class="btn primary" id="openModal">＋ Registrar cliente</button></div></header>
+  <div class="cards">
+    <div class="stat"><div class="stat-top">Clientes registrados <span class="stat-icon">♙</span></div><strong id="total">128</strong><small>En tu gimnasio</small></div>
+    <div class="stat"><div class="stat-top">Membresías activas <span class="stat-icon">✓</span></div><strong id="active">96</strong><small class="up">Clientes al día</small></div>
+    <div class="stat"><div class="stat-top">Por vencer <span class="stat-icon">◷</span></div><strong id="soon">12</strong><small>Próximos 3 días</small></div>
+    <div class="stat"><div class="stat-top">Membresías vencidas <span class="stat-icon">!</span></div><strong id="expired">20</strong><small style="color:#ff7181">Requieren seguimiento</small></div>
+  </div>
+  <div class="content">
+    <section class="panel">
+      <div class="panel-head"><div><h2>Clientes recientes</h2><div class="panel-sub">Seguimiento de membresías y vencimientos</div></div><input class="search" id="search" placeholder="Buscar cliente..."></div>
+      <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>PLAN</th><th>VENCE</th><th>ESTADO</th></tr></thead><tbody id="rows">
+        <tr><td><div class="client"><div class="mini">CR</div><div><b>Carlos Ramírez</b><small>CC 1.023.456.789</small></div></div></td><td>Mensual</td><td>18 ene 2027</td><td><span class="pill active-pill">ACTIVO</span></td></tr>
+        <tr><td><div class="client"><div class="mini">JM</div><div><b>Juan Martínez</b><small>CC 1.098.765.432</small></div></div></td><td>Semanal</td><td>31 dic 2026</td><td><span class="pill soon-pill">POR VENCER</span></td></tr>
+        <tr><td><div class="client"><div class="mini">AL</div><div><b>Andrés López</b><small>CC 1.112.223.334</small></div></div></td><td>Mensual</td><td>26 dic 2026</td><td><span class="pill expired-pill">VENCIDO</span></td></tr>
+        <tr><td><div class="client"><div class="mini">SP</div><div><b>Sofía Pérez</b><small>CC 1.223.344.556</small></div></div></td><td>Dos meses</td><td>12 feb 2027</td><td><span class="pill active-pill">ACTIVO</span></td></tr>
+      </tbody></table></div>
+      <div class="notice">Datos de ejemplo para visualizar el diseño. Aún no se guardan en una base de datos.</div>
+    </section>
+    <aside class="panel">
+      <div class="panel-head"><div><h2>Centro de alertas</h2><div class="panel-sub">Actividad que requiere atención</div></div><span class="pill soon-pill">3 avisos</span></div>
+      <div class="alerts">
+        <div class="alert"><span class="alert-dot"></span><div><b>Juan Martínez está por vencer</b><p>Su membresía termina en 2 días.</p></div></div>
+        <div class="alert"><span class="alert-dot"></span><div><b>Andrés López está vencido</b><p>Contactar para gestionar renovación.</p></div></div>
+        <div class="alert"><span class="alert-dot" style="background:#f3b93f"></span><div><b>12 membresías próximas</b><p>Revisar los vencimientos de esta semana.</p></div></div>
+      </div>
+      <div style="margin-top:22px"><h2>Estado de membresías</h2><div class="progress-row"><div class="progress-label"><span>Activas</span><b>75%</b></div><div class="bar"><span style="width:75%"></span></div></div><div class="progress-row"><div class="progress-label"><span>Por vencer</span><b>9%</b></div><div class="bar"><span style="width:9%;background:#e7aa34"></span></div></div><div class="progress-row"><div class="progress-label"><span>Vencidas</span><b>16%</b></div><div class="bar"><span style="width:16%;background:#ef233c"></span></div></div></div>
+    </aside>
+  </div>
+</section>
+<section id="client-view" class="client-view">
+  <header class="top"><div><div class="eyebrow">PORTAL PERSONAL / TITAN SPORT</div><h1>Mi membresía</h1><p>Consulta el estado de tu acceso al gimnasio.</p></div><button class="btn" id="backAdmin">← Volver al administrador</button></header>
+  <div class="client-card"><div class="client-hero"><img src="assets/titan-sport-logo.webp" alt="TITAN SPORT"><div><div class="eyebrow">MEMBRESÍA DIGITAL</div><h2>Carlos Ramírez</h2><p>Mi gimnasio · Plan mensual</p></div></div><div class="days">18 <span style="font-size:16px;color:#c2c6ce;letter-spacing:0">días restantes</span></div><div class="bar" style="height:9px;margin-top:8px"><span style="width:40%"></span></div><div class="client-grid"><div class="client-info"><small>FECHA DE INICIO</small><b>30 dic 2026</b></div><div class="client-info"><small>FECHA DE VENCIMIENTO</small><b>18 ene 2027</b></div><div class="client-info"><small>VALOR PAGADO</small><b>$80.000 COP</b></div><div class="client-info"><small>ESTADO</small><b style="color:#42d994">ACTIVA</b></div></div><p class="notice">Vista demostrativa. El acceso individual y los datos reales se conectarán en la siguiente fase.</p></div>
+</section>
+</main>
+</div>
+<div class="modal-back" id="modal"><div class="modal"><h2>Registrar cliente</h2><p>Vista inicial del formulario. Los datos son temporales en esta demostración.</p><form id="form"><div class="form-grid">
+<div class="field full"><label>Nombre completo</label><input required id="name" placeholder="Ej. María Rodríguez"></div>
+<div class="field"><label>Teléfono</label><input id="phone" placeholder="300 000 0000"></div>
+<div class="field"><label>Documento</label><input id="doc" placeholder="Número de identificación"></div>
+<div class="field"><label>Tipo de membresía</label><select id="plan"><option>Por día</option><option>Semanal</option><option selected>Mensual</option><option>Dos meses</option></select></div>
+<div class="field"><label>Valor pagado (COP)</label><input id="price" type="number" min="0" placeholder="80000"></div>
+</div><div class="modal-actions"><button type="button" class="btn" id="closeModal">Cancelar</button><button class="btn primary" type="submit">Agregar a la vista</button></div></form></div></div>
+<script>
+const modal=document.getElementById('modal'), admin=document.getElementById('admin-view'), client=document.getElementById('client-view');
+document.getElementById('openModal').onclick=()=>modal.classList.add('show');
+document.getElementById('closeModal').onclick=()=>modal.classList.remove('show');
+document.getElementById('clientPreview').onclick=showClient;
+document.getElementById('backAdmin').onclick=showAdmin;
+function showClient(){admin.style.display='none';client.style.display='block';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view==='client'))}
+function showAdmin(){client.style.display='none';admin.style.display='block';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.textContent.includes('Resumen')))}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{if(b.dataset.view==='client')showClient();else showAdmin()});
+document.getElementById('form').onsubmit=e=>{e.preventDefault();const name=document.getElementById('name').value.trim();const plan=document.getElementById('plan').value;const initials=name.split(' ').slice(0,2).map(x=>x[0]).join('').toUpperCase();const tr=document.createElement('tr');tr.innerHTML=`<td><div class="client"><div class="mini">${initials}</div><div><b></b><small>Nuevo registro de demostración</small></div></div></td><td></td><td>Pendiente</td><td><span class="pill active-pill">REGISTRADO</span></td>`;tr.querySelector('b').textContent=name;tr.children[1].textContent=plan;document.getElementById('rows').prepend(tr);document.getElementById('total').textContent=Number(document.getElementById('total').textContent)+1;modal.classList.remove('show');e.target.reset();};
+document.getElementById('search').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#rows tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')};
+</script>
+</body></html>

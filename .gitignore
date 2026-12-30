@@ -1,0 +1,9 @@
+# Dependencias y compilación
+node_modules/
+dist/
+*.log
+
+# Variables de entorno y respaldos sensibles
+.env
+backend/.env
+backend/backups/
